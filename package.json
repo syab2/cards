@@ -1,0 +1,18 @@
+{
+  "name": "cards-telegram-miniapp",
+  "version": "1.0.0",
+  "description": "Telegram Mini App for exam preparation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tunnel": "node scripts/start-tunnel.js",
+    "tunnel:start": "npx -y @vkontakte/vk-tunnel 3000",
+    "start:with-tunnel": "node scripts/start-with-tunnel.js"
+  },
+  "dependencies": {
+    "ajv": "^8.0.0"
+  },
+  "devDependencies": {
+    "@vkontakte/vk-tunnel": "^0.2.10"
+  }
+}

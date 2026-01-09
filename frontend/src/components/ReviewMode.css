@@ -1,0 +1,118 @@
+.review-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.review-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.random-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.random-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--tg-theme-text-color, #000000);
+}
+
+.random-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.start-study-button {
+  background-color: var(--tg-theme-button-color, #3390ec);
+  color: var(--tg-theme-button-text-color, #ffffff);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  width: 100%;
+}
+
+.start-study-button:hover {
+  opacity: 0.9;
+}
+
+.start-study-button:active {
+  opacity: 0.8;
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-card {
+  background-color: var(--tg-theme-bg-color, #ffffff);
+  border: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.question-header {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.question-header:active {
+  background-color: var(--tg-theme-secondary-bg-color, #f0f0f0);
+}
+
+.question-text {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--tg-theme-text-color, #000000);
+  line-height: 1.5;
+}
+
+.question-toggle {
+  font-size: 12px;
+  color: var(--tg-theme-hint-color, #999999);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.answer-content {
+  padding: 16px;
+  padding-top: 0;
+  font-size: 15px;
+  color: var(--tg-theme-text-color, #000000);
+  line-height: 1.6;
+  border-top: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+  background-color: var(--tg-theme-secondary-bg-color, #f8f8f8);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}

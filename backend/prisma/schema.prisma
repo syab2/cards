@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Subject {
+  id          String   @id @default(uuid())
+  name        String
+  fileName    String
+  originalText String  @default("")
+  createdAt   DateTime @default(now())
+  questions   Question[]
+}
+
+model Question {
+  id        String   @id @default(uuid())
+  subjectId String
+  question  String
+  answer    String
+  order     Int      @default(0)
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+}
