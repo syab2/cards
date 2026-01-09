@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "buildCommand": "npm install && cd backend && npx prisma generate && cd ../frontend && npm install && npm run build",
+  "outputDirectory": "frontend/build",
+  "framework": null,
+  "installCommand": "npm install",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60
+    }
+  }
+}

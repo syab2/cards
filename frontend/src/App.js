@@ -21,8 +21,8 @@ function App() {
   const getApiUrl = () => {
     const apiUrl = process.env.REACT_APP_API_URL;
     if (apiUrl) return apiUrl;
-    // В production используем относительный путь через nginx proxy
-    if (process.env.NODE_ENV === 'production') {
+    // В production на Vercel используем относительный путь
+    if (process.env.NODE_ENV === 'production' || window.location.hostname !== 'localhost') {
       return '';
     }
     return 'http://localhost:3001';

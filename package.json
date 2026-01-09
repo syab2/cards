@@ -5,14 +5,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "tunnel": "node scripts/start-tunnel.js",
-    "tunnel:start": "npx -y @vkontakte/vk-tunnel 3000",
-    "start:with-tunnel": "node scripts/start-with-tunnel.js"
+    "postinstall": "cd backend && npx prisma generate"
   },
   "dependencies": {
-    "ajv": "^8.0.0"
+    "ajv": "^8.0.0",
+    "@prisma/client": "^5.19.1",
+    "prisma": "^5.19.1"
   },
-  "devDependencies": {
-    "@vkontakte/vk-tunnel": "^0.2.10"
-  }
+  "devDependencies": {}
 }

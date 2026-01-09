@@ -36,7 +36,7 @@ function FileUpload({ onUploaded }) {
 
       const apiUrl = process.env.REACT_APP_API_URL 
         ? process.env.REACT_APP_API_URL 
-        : (process.env.NODE_ENV === 'production' ? '' : 'http://localhost:3001');
+        : (process.env.NODE_ENV === 'production' || window.location.hostname !== 'localhost' ? '' : 'http://localhost:3001');
 
       const response = await fetch(
         `${apiUrl}/api/subjects`,

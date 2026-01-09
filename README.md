@@ -7,7 +7,17 @@ MVP приложения для загрузки вопросов и ответ�
 - `backend/` - Node.js + Fastify + Prisma + SQLite
 - `frontend/` - React + Telegram Web Apps SDK
 
-## Быстрый старт
+## 🚀 Деплой на Vercel
+
+Проект готов к развертыванию на Vercel. Подробная инструкция: **[VERCEL_DEPLOY.md](VERCEL_DEPLOY.md)**
+
+**Кратко:**
+1. Создайте PostgreSQL базу данных (Vercel Postgres, Supabase, Neon)
+2. Подключите проект к Vercel через GitHub
+3. Настройте переменные окружения (`DATABASE_URL`, `OPENROUTER_API_KEY`)
+4. Деплой!
+
+## Быстрый старт (локально)
 
 ### 1. Настройка окружения
 
@@ -49,20 +59,15 @@ docker-compose up --build
 
 **Для тестирования в Telegram Mini App:**
 
-**Использование VK Tunnel (встроен в проект)**
-1. Установите зависимости: `npm install`
-2. Запустите приложение: `docker-compose up -d`
-3. В отдельном терминале запустите туннель: `npm run tunnel:start`
-4. Скопируйте полученный HTTPS URL из вывода туннеля
-5. Создайте бота через [@BotFather](https://t.me/BotFather)
-6. Используйте команду `/newapp` и укажите URL от VK Tunnel
+**Для production используйте деплой на Vercel** (см. раздел "Деплой на Vercel" выше)
 
-**Альтернатива: Деплой на сервер**
-Разверните приложение на сервере с публичным IP/доменом и укажите этот URL в BotFather.
+**Для локального тестирования:**
+- Используйте ngrok или другой туннель
+- Или деплойте на Vercel и тестируйте там
 
 **Подробнее:** 
+- Деплой на Vercel: `VERCEL_DEPLOY.md`
 - Быстрый старт: `QUICKSTART.md`
-- Настройка туннеля: `TUNNEL_SETUP.md`
 - Развертывание: `DEPLOYMENT.md`
 
 ## Разработка без Docker
@@ -113,12 +118,13 @@ npm start
 - ✅ Сохранение оригинального текста без изменений
 - ✅ Карточки с вопросами и ответами (accordion)
 - ✅ Переключатель случайного порядка вопросов
-- ✅ SQLite база данных
+- ✅ PostgreSQL база данных (для production на Vercel)
+- ✅ SQLite база данных (для локальной разработки)
 - ✅ Docker-окружение
 - ✅ Telegram Web Apps SDK интеграция
 
 ## Технологии
 
-- **Backend**: Node.js, Fastify, Prisma, SQLite
+- **Backend**: Node.js, Fastify, Prisma, PostgreSQL (production) / SQLite (локально)
 - **Frontend**: React, Telegram Web Apps SDK
 - **AI**: DeepSeek через OpenRouter API
